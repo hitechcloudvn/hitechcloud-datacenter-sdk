@@ -1,0 +1,720 @@
+{
+  "key": "datacenter",
+  "title": "HiTechCloud Data Center",
+  "summary_en": "Manage dedicated servers, bare metal and colocation through the User API: services per product, server info, power, IPMI/console, bandwidth and builds.",
+  "summary_vi": "Quản lý máy chủ vật lý (dedicated, bare metal) và colocation qua User API: lọc dịch vụ theo sản phẩm, thông tin máy chủ, nguồn, IPMI/console, băng thông, bản dựng.",
+  "products": [
+    "/bare-metal-gpu",
+    "/colocation",
+    "/dedicated-server-singapore",
+    "/dedicated-server-tai-viet-nam",
+    "/dedicated-server-vx1",
+    "/may-chu-thanh-ly",
+    "/mua-may-chu",
+    "/thue-may-chu-vat-ly-hitechcloud"
+  ],
+  "portal": "https://my.hitechcloud.vn",
+  "docs": "https://developers.hitechcloud.vn/user-api",
+  "base_url": "https://api.hitechcloud.vn/api",
+  "env_prefix": "HITECHCLOUD",
+  "env_url": "HITECHCLOUD_API_URL",
+  "env_key": "HITECHCLOUD_TOKEN",
+  "env_secret": "HITECHCLOUD_SECRET",
+  "auth": {
+    "type": "bearer",
+    "key_hint": "hbuat_... personal access token or JWT"
+  },
+  "idempotency_header": null,
+  "error_format": "{\"error\": [\"<code>\"]}",
+  "user_api_group": true,
+  "catalog": [
+    {
+      "key": "colocation",
+      "title": "Colocation",
+      "page": "/colocation",
+      "categories": [
+        "colocation-viet-nam",
+        "vcolo",
+        "130-colocation-hcm-01",
+        "vhpc-colocation",
+        "colocation"
+      ]
+    },
+    {
+      "key": "dedicated-server-vn",
+      "title": "Dedicated Server VN",
+      "page": "/dedicated-server-tai-viet-nam",
+      "categories": [
+        "dedicated-server-t-i-vi-t-nam"
+      ]
+    },
+    {
+      "key": "dedicated-server-vx1",
+      "title": "Dedicated Server VX1",
+      "page": "/dedicated-server-vx1",
+      "categories": [
+        "dedicated-server-vx1-"
+      ]
+    },
+    {
+      "key": "dedicated-server-singapore",
+      "title": "Dedicated Server Singapore",
+      "page": "/dedicated-server-singapore",
+      "categories": [
+        "dedicated-server-t-i-singapore"
+      ]
+    },
+    {
+      "key": "dedicated-server-usa",
+      "title": "Dedicated Server USA",
+      "page": "/dedicated-server-tai-viet-nam",
+      "categories": [
+        "dedicated-server-t---i-m----usa"
+      ]
+    },
+    {
+      "key": "bare-metal-gpu",
+      "title": "Bare Metal GPU",
+      "page": "/bare-metal-gpu",
+      "categories": [
+        "bare-metal-gpu",
+        "dedicated-gpu"
+      ]
+    },
+    {
+      "key": "physical-server-rental",
+      "title": "Thuê Máy Chủ Vật Lý",
+      "page": "/thue-may-chu-vat-ly-hitechcloud",
+      "categories": [
+        "thue-may-chu-vat-ly-vn"
+      ]
+    },
+    {
+      "key": "server-clearance",
+      "title": "Máy Chủ Thanh Lý",
+      "page": "/may-chu-thanh-ly",
+      "categories": [
+        "may-chu-thanh-ly"
+      ]
+    },
+    {
+      "key": "server-purchase",
+      "title": "Mua Máy chủ",
+      "page": "/mua-may-chu",
+      "categories": [
+        "mua-may-chu"
+      ]
+    }
+  ],
+  "catalog_list_endpoint": {
+    "group": "services",
+    "id": "service",
+    "items_key": "services",
+    "category_field": "category_url"
+  },
+  "endpoints": [
+    {
+      "id": "service",
+      "group": "services",
+      "method": "GET",
+      "path": "/service",
+      "summary_en": "List services",
+      "summary_vi": "List services",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "serviceDetails",
+      "group": "services",
+      "method": "GET",
+      "path": "/service/{id}",
+      "summary_en": "Service details",
+      "summary_vi": "Service details",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "serviceMethods",
+      "group": "services",
+      "method": "GET",
+      "path": "/service/{id}/methods",
+      "summary_en": "List service methods",
+      "summary_vi": "List service methods",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "serviceCancel",
+      "group": "services",
+      "method": "POST",
+      "path": "/service/{id}/cancel",
+      "summary_en": "Cancel Service",
+      "summary_vi": "Cancel Service",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "immediate",
+          "type": "string",
+          "required": false,
+          "description": "set to <code>false</code> to terminate service at the end of billing date, <code>true</code> - terminate immediately"
+        },
+        {
+          "name": "reason",
+          "type": "string",
+          "required": false,
+          "description": "Reason for this request"
+        }
+      ],
+      "response": "json",
+      "idempotent": false,
+      "dangerous": true
+    },
+    {
+      "id": "serviceGetLabel",
+      "group": "services",
+      "method": "GET",
+      "path": "/service/{id}/label",
+      "summary_en": "Service label",
+      "summary_vi": "Service label",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "serviceSetLabel",
+      "group": "services",
+      "method": "POST",
+      "path": "/service/{id}/label",
+      "summary_en": "Change service label",
+      "summary_vi": "Change service label",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "description": "New label"
+        }
+      ],
+      "response": "json",
+      "idempotent": false,
+      "dangerous": false
+    },
+    {
+      "id": "serviceRenew",
+      "group": "services",
+      "method": "POST",
+      "path": "/service/{id}/renew",
+      "summary_en": "Manual Service Renew",
+      "summary_vi": "Manual Service Renew",
+      "query": [],
+      "body": "json",
+      "body_fields": [],
+      "response": "json",
+      "idempotent": false,
+      "dangerous": true
+    },
+    {
+      "id": "serviceCycle",
+      "group": "services",
+      "method": "GET",
+      "path": "/service/{id}/cycle",
+      "summary_en": "List Billing Cycle",
+      "summary_vi": "List Billing Cycle",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "serviceCycleSet",
+      "group": "services",
+      "method": "POST",
+      "path": "/service/{id}/cycle",
+      "summary_en": "Change Billing Cycle",
+      "summary_vi": "Change Billing Cycle",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "cycle",
+          "type": "string",
+          "required": false,
+          "description": "New billing cycle"
+        }
+      ],
+      "response": "json",
+      "idempotent": false,
+      "dangerous": false
+    },
+    {
+      "id": "builds",
+      "group": "inventoryManagerProvisioning",
+      "method": "GET",
+      "path": "/service/{id}/invmgr/builds",
+      "summary_en": "Service Builds",
+      "summary_vi": "Service Builds",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "templates",
+      "group": "bareMetalColocation",
+      "method": "GET",
+      "path": "/service/{id}/reinstall/templates",
+      "summary_en": "List OS templates and recipes",
+      "summary_vi": "List OS templates and recipes",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "diagstop",
+      "group": "bareMetalColocation",
+      "method": "POST",
+      "path": "/service/{id}/diag/cancel",
+      "summary_en": "Cancel Diagnostics",
+      "summary_vi": "Cancel Diagnostics",
+      "query": [],
+      "body": "json",
+      "body_fields": [],
+      "response": "json",
+      "idempotent": false,
+      "dangerous": false
+    },
+    {
+      "id": "diag",
+      "group": "bareMetalColocation",
+      "method": "GET",
+      "path": "/service/{id}/diag/templates",
+      "summary_en": "List Diagnostics templates",
+      "summary_vi": "List Diagnostics templates",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "diagstatus",
+      "group": "bareMetalColocation",
+      "method": "GET",
+      "path": "/service/{id}/diag",
+      "summary_en": "Diagnostics Status",
+      "summary_vi": "Diagnostics Status",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "diagstart",
+      "group": "bareMetalColocation",
+      "method": "POST",
+      "path": "/service/{id}/diag",
+      "summary_en": "Run Diagnostics",
+      "summary_vi": "Run Diagnostics",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "template",
+          "type": "string",
+          "required": false,
+          "description": "Diagnostic Template ID"
+        },
+        {
+          "name": "clearhdd",
+          "type": "boolean",
+          "required": false,
+          "description": "Clear disks"
+        },
+        {
+          "name": "fullhddclear",
+          "type": "boolean",
+          "required": false,
+          "description": "Full hard drive erase ($clearhdd also has to be set to True)"
+        }
+      ],
+      "response": "json",
+      "idempotent": false,
+      "dangerous": false
+    },
+    {
+      "id": "recovery",
+      "group": "bareMetalColocation",
+      "method": "GET",
+      "path": "/service/{id}/rescue/templates",
+      "summary_en": "List Rescue templates",
+      "summary_vi": "List Rescue templates",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "recoverystatus",
+      "group": "bareMetalColocation",
+      "method": "GET",
+      "path": "/service/{id}/rescue",
+      "summary_en": "Rescue Status",
+      "summary_vi": "Rescue Status",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "recoverystart",
+      "group": "bareMetalColocation",
+      "method": "POST",
+      "path": "/service/{id}/rescue",
+      "summary_en": "Rescue",
+      "summary_vi": "Rescue",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "template",
+          "type": "string",
+          "required": false,
+          "description": "Rescue Template ID"
+        },
+        {
+          "name": "password",
+          "type": "string",
+          "required": false,
+          "description": "Password for rescue operation"
+        }
+      ],
+      "response": "json",
+      "idempotent": false,
+      "dangerous": false
+    },
+    {
+      "id": "recoverystop",
+      "group": "bareMetalColocation",
+      "method": "POST",
+      "path": "/service/{id}/rescue/cancel",
+      "summary_en": "Cancel Rescue",
+      "summary_vi": "Cancel Rescue",
+      "query": [],
+      "body": "json",
+      "body_fields": [],
+      "response": "json",
+      "idempotent": false,
+      "dangerous": false
+    },
+    {
+      "id": "serverinfo",
+      "group": "bareMetalColocation",
+      "method": "GET",
+      "path": "/service/{id}/info",
+      "summary_en": "Server Info",
+      "summary_vi": "Server Info",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "hostname",
+      "group": "bareMetalColocation",
+      "method": "POST",
+      "path": "/service/{id}/hostname",
+      "summary_en": "Update Hostname",
+      "summary_vi": "Update Hostname",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "hostname",
+          "type": "string",
+          "required": false,
+          "description": "New Hostname"
+        }
+      ],
+      "response": "json",
+      "idempotent": false,
+      "dangerous": false
+    },
+    {
+      "id": "ips",
+      "group": "bareMetalColocation",
+      "method": "GET",
+      "path": "/service/{id}/ips",
+      "summary_en": "List IPs",
+      "summary_vi": "List IPs",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "ipsadd",
+      "group": "bareMetalColocation",
+      "method": "POST",
+      "path": "/service/{id}/ips",
+      "summary_en": "Add IP",
+      "summary_vi": "Add IP",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "vlan",
+          "type": "string",
+          "required": false,
+          "description": "VLAN ID"
+        },
+        {
+          "name": "domain",
+          "type": "string",
+          "required": false,
+          "description": "IP Domain"
+        },
+        {
+          "name": "num",
+          "type": "string",
+          "required": false,
+          "description": "Number of IPs to add [Optional]"
+        }
+      ],
+      "response": "json",
+      "idempotent": false,
+      "dangerous": false
+    },
+    {
+      "id": "vlans",
+      "group": "bareMetalColocation",
+      "method": "GET",
+      "path": "/service/{id}/vlans",
+      "summary_en": "List VLANs",
+      "summary_vi": "List VLANs",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "ip",
+      "group": "bareMetalColocation",
+      "method": "GET",
+      "path": "/service/{id}/ips/{ip}",
+      "summary_en": "IP Details",
+      "summary_vi": "IP Details",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "ipsedit",
+      "group": "bareMetalColocation",
+      "method": "POST",
+      "path": "/service/{id}/ips/{ip}",
+      "summary_en": "Edit IP",
+      "summary_vi": "Edit IP",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "domain",
+          "type": "string",
+          "required": false,
+          "description": "Domain name"
+        }
+      ],
+      "response": "json",
+      "idempotent": false,
+      "dangerous": false
+    },
+    {
+      "id": "ipsdel",
+      "group": "bareMetalColocation",
+      "method": "DELETE",
+      "path": "/service/{id}/ips/{ip}",
+      "summary_en": "Delete IP",
+      "summary_vi": "Delete IP",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "reboot",
+      "group": "bareMetalColocation",
+      "method": "POST",
+      "path": "/service/{id}/reboot",
+      "summary_en": "Reboot",
+      "summary_vi": "Reboot",
+      "query": [],
+      "body": "json",
+      "body_fields": [],
+      "response": "json",
+      "idempotent": false,
+      "dangerous": false
+    },
+    {
+      "id": "poweroff",
+      "group": "bareMetalColocation",
+      "method": "POST",
+      "path": "/service/{id}/poweroff",
+      "summary_en": "Power OFF",
+      "summary_vi": "Power OFF",
+      "query": [],
+      "body": "json",
+      "body_fields": [],
+      "response": "json",
+      "idempotent": false,
+      "dangerous": false
+    },
+    {
+      "id": "poweron",
+      "group": "bareMetalColocation",
+      "method": "POST",
+      "path": "/service/{id}/poweron",
+      "summary_en": "Power ON",
+      "summary_vi": "Power ON",
+      "query": [],
+      "body": "json",
+      "body_fields": [],
+      "response": "json",
+      "idempotent": false,
+      "dangerous": false
+    },
+    {
+      "id": "stock",
+      "group": "bareMetalColocation",
+      "method": "GET",
+      "path": "/serverstock",
+      "summary_en": "List Servers In-stock",
+      "summary_vi": "List Servers In-stock",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "outlets",
+      "group": "collocationServices",
+      "method": "GET",
+      "path": "/service/{id}/pdu",
+      "summary_en": "PDU ports",
+      "summary_vi": "PDU ports",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "status",
+      "group": "collocationServices",
+      "method": "GET",
+      "path": "/service/{id}/pdu/{port}",
+      "summary_en": "PDU Port state",
+      "summary_vi": "PDU Port state",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "setStatus",
+      "group": "collocationServices",
+      "method": "POST",
+      "path": "/service/{id}/pdu/{port}",
+      "summary_en": "Set PDU port status",
+      "summary_vi": "Set PDU port status",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "power",
+          "type": "boolean",
+          "required": false,
+          "description": "Desired power state - 'true' for ON or 'false' for OFF"
+        }
+      ],
+      "response": "json",
+      "idempotent": false,
+      "dangerous": false
+    },
+    {
+      "id": "info",
+      "group": "easyDcim",
+      "method": "GET",
+      "path": "/service/{id}/easydcim/info",
+      "summary_en": "Service Info",
+      "summary_vi": "Service Info",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "info2",
+      "group": "easyDcimcolocation",
+      "method": "GET",
+      "path": "/service/{id}/easydcimcolo/info",
+      "summary_en": "Service Info",
+      "summary_vi": "Service Info",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    }
+  ]
+}
