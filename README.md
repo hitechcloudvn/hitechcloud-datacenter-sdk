@@ -7,7 +7,7 @@
 
 Manage dedicated servers, bare metal and colocation through the User API: services per product, server info, power, IPMI/console, bandwidth and builds.
 
-Official SDKs for **HiTechCloud Data Center** in 8 languages: TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust. 36 endpoints in 6 groups, all generated from one manifest so every language behaves the same.
+Official SDKs for **HiTechCloud Data Center** in 11 languages: TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust, Kotlin, Swift, Dart. 36 endpoints in 6 groups, all generated from one manifest so every language behaves the same.
 
 | | |
 |---|---|
@@ -31,18 +31,21 @@ Every option can also be passed to the client constructor. Requests time out aft
 
 ## Install
 
-Packages are built and attached to every [GitHub release](https://github.com/hitechcloudvn/hitechcloud-datacenter-sdk/releases); PHP packages are on Packagist and Rust crates on crates.io; publishing to npm, PyPI, Maven Central, NuGet and RubyGems is prepared and switches on once those registry tokens are configured.
+Packages are built and attached to every [GitHub release](https://github.com/hitechcloudvn/hitechcloud-datacenter-sdk/releases); PHP packages are on Packagist, Rust crates on crates.io, Kotlin artifacts on GitHub Packages, and the Swift package is used straight from the git tag; publishing to npm, PyPI, Maven Central, NuGet, RubyGems and pub.dev is prepared and switches on once those registry accounts are configured.
 
 | Language | Install |
 |---|---|
-| TypeScript / JavaScript (Node.js 18+) | `npm install https://github.com/hitechcloudvn/hitechcloud-datacenter-sdk/releases/download/v0.1.0/hitechcloud-datacenter-0.1.0.tgz` |
-| Python 3.10+ | `pip install "hitechcloud-datacenter @ git+https://github.com/hitechcloudvn/hitechcloud-datacenter-sdk@v0.1.0#subdirectory=python"` |
-| Go 1.21+ | `go get github.com/hitechcloudvn/hitechcloud-datacenter-sdk/go@v0.1.0` |
+| TypeScript / JavaScript (Node.js 18+) | `npm install https://github.com/hitechcloudvn/hitechcloud-datacenter-sdk/releases/download/v0.2.0/hitechcloud-datacenter-0.2.0.tgz` |
+| Python 3.10+ | `pip install "hitechcloud-datacenter @ git+https://github.com/hitechcloudvn/hitechcloud-datacenter-sdk@v0.2.0#subdirectory=python"` |
+| Go 1.21+ | `go get github.com/hitechcloudvn/hitechcloud-datacenter-sdk/go@v0.2.0` |
 | PHP 8.1+ | `composer require hitechcloud/datacenter-sdk` ([Packagist](https://packagist.org/packages/hitechcloud/datacenter-sdk)) |
-| Java 17+ | download `hitechcloud-datacenter-0.1.0.jar` from the release (Maven `vn.hitechcloud:hitechcloud-datacenter:0.1.0` once published) |
-| C# / .NET 8 | download `HiTechCloud.Datacenter.0.1.0.nupkg` from the release (`dotnet add package HiTechCloud.Datacenter` once published) |
-| Ruby 3.1+ | `gem "hitechcloud-datacenter", git: "https://github.com/hitechcloudvn/hitechcloud-datacenter-sdk", tag: "v0.1.0", glob: "ruby/*.gemspec"` |
+| Java 17+ | download `hitechcloud-datacenter-0.2.0.jar` from the release (Maven `vn.hitechcloud:hitechcloud-datacenter:0.2.0` once published) |
+| C# / .NET 8 | download `HiTechCloud.Datacenter.0.2.0.nupkg` from the release (`dotnet add package HiTechCloud.Datacenter` once published) |
+| Ruby 3.1+ | `gem "hitechcloud-datacenter", git: "https://github.com/hitechcloudvn/hitechcloud-datacenter-sdk", tag: "v0.2.0", glob: "ruby/*.gemspec"` |
 | Rust (stable) | `cargo add hitechcloud-datacenter` ([crates.io](https://crates.io/crates/hitechcloud-datacenter)) |
+| Kotlin (JVM 8+, Android) | `implementation("vn.hitechcloud:hitechcloud-datacenter-kotlin:0.2.0")` from GitHub Packages ([setup](kotlin/README.md#install); Maven Central once published) |
+| Swift 5.9+ (iOS 15+, macOS 12+, Linux) | `.package(url: "https://github.com/hitechcloudvn/hitechcloud-datacenter-sdk.git", from: "0.2.0")`, product `HiTechCloudDatacenter` |
+| Dart 3.3+ / Flutter | `hitechcloud_datacenter: {git: {url: https://github.com/hitechcloudvn/hitechcloud-datacenter-sdk.git, path: dart, ref: v0.2.0}}` (`dart pub add hitechcloud_datacenter` once on pub.dev) |
 
 ## Quick start
 
@@ -71,11 +74,32 @@ client, err := datacenter.NewClient(datacenter.Options{}) // reads HITECHCLOUD_*
 result, err := client.Services.Service(ctx)
 ```
 
-Every language folder ([`typescript/`](typescript/), [`python/`](python/), [`go/`](go/), [`php/`](php/), [`java/`](java/), [`csharp/`](csharp/), [`ruby/`](ruby/), [`rust/`](rust/)) has its own README, an example and tests.
+**Kotlin**
+
+```kotlin
+val client = Datacenter() // reads HITECHCLOUD_*
+val result = client.services.service() // suspend
+```
+
+**Swift**
+
+```swift
+let client = try Datacenter() // reads HITECHCLOUD_*
+let result = try await client.services.service()
+```
+
+**Dart / Flutter**
+
+```dart
+final client = Datacenter(); // reads HITECHCLOUD_*
+final result = await client.services.service();
+```
+
+Every language folder ([`typescript/`](typescript/), [`python/`](python/), [`go/`](go/), [`php/`](php/), [`java/`](java/), [`csharp/`](csharp/), [`ruby/`](ruby/), [`rust/`](rust/), [`kotlin/`](kotlin/), [`swift/`](swift/), [`dart/`](dart/)) has its own README, an example and tests.
 
 ## Products
 
-Filter your services by product with `servicesByProduct(key)` (TypeScript), `services_by_product(key)` (Python) or `ServicesByProduct(ctx, key)` (Go); the helpers call `GET /service` and keep the services whose `category_url` belongs to the product.
+Filter your services by product with `servicesByProduct(key)` (TypeScript), `services_by_product(key)` (Python), `ServicesByProduct(ctx, key)` (Go) or `servicesByProduct(key)` (Kotlin, Swift, Dart); the helpers call `GET /service` and keep the services whose `category_url` belongs to the product.
 
 | Key | Product | Portal categories |
 |---|---|---|
