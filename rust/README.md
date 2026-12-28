@@ -4,7 +4,7 @@ Official Rust SDK for HiTechCloud Data Center. Async (Tokio + reqwest with rustl
 
 ```toml
 [dependencies]
-hitechcloud-datacenter = "0.2"
+hitechcloud-datacenter = "0.3"
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 ```
 
