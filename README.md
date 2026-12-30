@@ -1,54 +1,32 @@
-> **English** | [Tiếng Việt](README.vi.md)
+<p align="center"><img src="docs/presentation/images/banner-en.png" alt="HiTechCloud Data Center SDK: Power, reinstall, rescue and IPs of dedicated servers and colocation from 11 languages"></p>
 
 # HiTechCloud Data Center SDK
+
+**English** · [Tiếng Việt](README.vi.md)
+
+Client libraries for dedicated servers, bare metal and colocation in the HiTechCloud User API. For operators who look after physical machines and want the same actions in scripts. You need a my.hitechcloud.vn account with a personal access token; OTE simulates writes for practice.
+
+**Showcase**: [features, flow, components](docs/presentation/SHOWCASE.md) · **Overview deck**: [PowerPoint](docs/presentation/hitechcloud-datacenter-sdk-en.pptx), [PDF](docs/presentation/hitechcloud-datacenter-sdk-en.pdf)
+
+<p align="center"><img src="docs/presentation/images/features-en.png" alt="What the API exposes for hardware: Remote power; Reinstall; Rescue and diagnostics; Addresses and VLANs; One API in 11 languages; OTE sandbox"></p>
+
+## How it works
+
+<p align="center"><img src="docs/presentation/images/flow-en.png" alt="Find the service → Start rescue → Repair → Boot normally"></p>
+
+## At a glance
 
 [![CI](https://github.com/hitechcloudvn/hitechcloud-datacenter-sdk/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/hitechcloud-datacenter-sdk/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-Manage dedicated servers, bare metal and colocation through the User API: services per product, server info, power, IPMI/console, bandwidth and builds.
-
-Official SDKs for **HiTechCloud Data Center** in 11 languages: TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust, Kotlin, Swift, Dart. 36 endpoints in 6 groups, all generated from one manifest so every language behaves the same.
-
-| | |
-|---|---|
+| Item | Value |
+| --- | --- |
 | API base URL | `https://api.hitechcloud.vn/api` |
-| Authentication | `Authorization: Bearer hbuat_... personal access token or JWT` |
+| Authentication | Bearer token: personal access token `hbuat_…`, or a JWT |
 | Portal (keys, settings) | <https://my.hitechcloud.vn> |
 | Documentation | <https://developers.hitechcloud.vn/user-api> |
 | Products | [/bare-metal-gpu](https://hitechcloud.vn/bare-metal-gpu), [/colocation](https://hitechcloud.vn/colocation), [/dedicated-server-singapore](https://hitechcloud.vn/dedicated-server-singapore), [/dedicated-server-tai-viet-nam](https://hitechcloud.vn/dedicated-server-tai-viet-nam), [/dedicated-server-vx1](https://hitechcloud.vn/dedicated-server-vx1), [/may-chu-thanh-ly](https://hitechcloud.vn/may-chu-thanh-ly), [/mua-may-chu](https://hitechcloud.vn/mua-may-chu), [/thue-may-chu-vat-ly-hitechcloud](https://hitechcloud.vn/thue-may-chu-vat-ly-hitechcloud) |
 | Laravel package | [hitechcloudvn/hitechcloud-datacenter-laravel](https://github.com/hitechcloudvn/hitechcloud-datacenter-laravel) |
-
-## Configuration
-
-| Environment variable | Meaning |
-|---|---|
-| `HITECHCLOUD_API_URL` | Base URL or preset name (default `https://api.hitechcloud.vn/api`) |
-| `HITECHCLOUD_ENV` | Preset used when no base URL is set: `production` (https://api.hitechcloud.vn/api), `ote` (https://ote.hitechcloud.vn/api) |
-| `HITECHCLOUD_TOKEN` | API key (hbuat_... personal access token or JWT) |
-
-Every option can also be passed to the client constructor. Requests time out after 30 s. `429` responses are retried for every method and `502`/`503`/`504` or network errors only for idempotent requests (GET, or calls marked idempotent), up to 3 times, honouring `Retry-After` and otherwise using exponential backoff with jitter; a requested wait longer than 30 s is returned as an error instead.
-
-> Create a personal access token at my.hitechcloud.vn (API & MCP). For email/password login with 2FA and automatic refresh use the core User API SDK hitechcloud-sdk.
-
-## OTE sandbox
-
-`ote` (https://ote.hitechcloud.vn/api) is the Operational Test Environment of the User API. Sign in with your own my.hitechcloud.vn credentials or token: read endpoints return your real data, read-only; every write (orders, payments, renewals, cancellations, DNS and infrastructure actions) is simulated in a private sandbox with ids 700000000–799999999 and never touches your real account. Reset the sandbox with `POST /ote/reset` and inspect it with `GET /ote/state` (that is `https://ote.hitechcloud.vn/api/ote/reset` and `/ote/state`); responses carry `X-HiTechCloud-Environment: ote`. Reference: <https://ote.hitechcloud.vn/docs>.
-
-Select it with `HITECHCLOUD_ENV=ote` (or `HITECHCLOUD_API_URL=ote`), or in code:
-
-| Language | Option |
-|---|---|
-| TypeScript | `new Datacenter({ baseUrl: "ote" })` |
-| Python | `Datacenter(base_url="ote")` |
-| Go | `datacenter.NewClient(datacenter.Options{BaseURL: "ote"})` |
-| PHP | `new DatacenterClient(['baseUrl' => 'ote'])` |
-| Java | `ClientOptions.builder().baseUrl("ote").build()` |
-| C# | `new DatacenterClient(new ClientOptions { BaseUrl = "ote" })` |
-| Ruby | `HiTechCloudDatacenter::Client.new(base_url: "ote")` |
-| Rust | `Options { base_url: Some("ote".into()), ..Default::default() }` |
-| Kotlin | `Datacenter(ClientOptions(baseUrl = "ote"))` |
-| Swift | `Datacenter(options: ClientOptions(baseURL: "ote"))` |
-| Dart | `Datacenter(ClientOptions(baseUrl: 'ote'))` |
 
 ## Install
 
@@ -118,6 +96,38 @@ final result = await client.services.service();
 
 Every language folder ([`typescript/`](typescript/), [`python/`](python/), [`go/`](go/), [`php/`](php/), [`java/`](java/), [`csharp/`](csharp/), [`ruby/`](ruby/), [`rust/`](rust/), [`kotlin/`](kotlin/), [`swift/`](swift/), [`dart/`](dart/)) has its own README, an example and tests.
 
+## Configuration
+
+| Environment variable | Meaning |
+|---|---|
+| `HITECHCLOUD_API_URL` | Base URL or preset name (default `https://api.hitechcloud.vn/api`) |
+| `HITECHCLOUD_ENV` | Preset used when no base URL is set: `production` (https://api.hitechcloud.vn/api), `ote` (https://ote.hitechcloud.vn/api) |
+| `HITECHCLOUD_TOKEN` | Token: personal access token `hbuat_…`, or a JWT |
+
+Every option can also be passed to the client constructor. Requests time out after 30 s. `429` responses are retried for every method and `502`/`503`/`504` or network errors only for idempotent requests (GET, or calls marked idempotent), up to 3 times, honouring `Retry-After` and otherwise using exponential backoff with jitter; a requested wait longer than 30 s is returned as an error instead.
+
+> Create a personal access token at my.hitechcloud.vn (API & MCP). To sign in with email, password and 2FA, with automatic refresh, use the [User API SDK](https://github.com/hitechcloudvn/hitechcloud-sdk).
+
+## OTE sandbox
+
+`ote` (https://ote.hitechcloud.vn/api) is the Operational Test Environment of the User API. Sign in with your own my.hitechcloud.vn credentials or token: read endpoints return your real data, read-only; every write (orders, payments, renewals, cancellations, DNS and infrastructure actions) is simulated in a private sandbox with ids 700000000–799999999 and never touches your real account. Reset the sandbox with `POST /ote/reset` and inspect it with `GET /ote/state` (that is `https://ote.hitechcloud.vn/api/ote/reset` and `/ote/state`); responses carry `X-HiTechCloud-Environment: ote`. Reference: <https://ote.hitechcloud.vn/docs>.
+
+Select it with `HITECHCLOUD_ENV=ote` (or `HITECHCLOUD_API_URL=ote`), or in code:
+
+| Language | Option |
+|---|---|
+| TypeScript | `new Datacenter({ baseUrl: "ote" })` |
+| Python | `Datacenter(base_url="ote")` |
+| Go | `datacenter.NewClient(datacenter.Options{BaseURL: "ote"})` |
+| PHP | `new DatacenterClient(['baseUrl' => 'ote'])` |
+| Java | `ClientOptions.builder().baseUrl("ote").build()` |
+| C# | `new DatacenterClient(new ClientOptions { BaseUrl = "ote" })` |
+| Ruby | `HiTechCloudDatacenter::Client.new(base_url: "ote")` |
+| Rust | `Options { base_url: Some("ote".into()), ..Default::default() }` |
+| Kotlin | `Datacenter(ClientOptions(baseUrl = "ote"))` |
+| Swift | `Datacenter(options: ClientOptions(baseURL: "ote"))` |
+| Dart | `Datacenter(ClientOptions(baseUrl: 'ote'))` |
+
 ## Products
 
 Filter your services by product with `servicesByProduct(key)` (TypeScript), `services_by_product(key)` (Python), `ServicesByProduct(ctx, key)` (Go) or `servicesByProduct(key)` (Kotlin, Swift, Dart); the helpers call `GET /service` and keep the services whose `category_url` belongs to the product.
@@ -180,6 +190,7 @@ Call any other path with the generic `request` method of each client.
 ## Errors
 
 HTTP errors raise typed errors carrying `status`, the machine-readable `code` from the response body, `message`, `body` and headers: authentication (401), permission denied (403), not found (404), conflict (409), validation (400/422), rate limit (429, with `retryAfter`) and server errors (5xx). Network failures and timeouts raise a network error. The service returns errors as `{"error": ["<code>"]}`.
+
 ## Development
 
 The SDKs are generated by `hitechcloud-sdk-generator` from [`sdk-manifest.json`](sdk-manifest.json); fix the manifest or the generator rather than editing generated files. CI runs the linters and unit tests of every language plus CodeQL on each pull request.
@@ -191,3 +202,7 @@ The SDKs are generated by `hitechcloud-sdk-generator` from [`sdk-manifest.json`]
 ## License
 
 [MIT](LICENSE)
+
+## Project documents
+
+[License](LICENSE) · [Security policy](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Support](SUPPORT.md) · [Changelog](CHANGELOG.md)
