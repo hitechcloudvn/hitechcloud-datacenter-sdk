@@ -14,7 +14,6 @@ Download: [PowerPoint](hitechcloud-datacenter-sdk-en.pptx) · [PDF](hitechcloud-
 | --- | --- |
 | A hung server at night means a phone call or a ticket | poweroff, poweron and reboot are one method call |
 | IP and VLAN lists are copied into a spreadsheet | Your inventory reads them from the API |
-| Each language in the company needs its own client code | One manifest generates 11 clients with the same groups and behaviour |
 | Timeouts and rate limits are handled differently in every script | 30 s timeout, up to 3 retries and typed errors in every language |
 
 ## What the API exposes for hardware

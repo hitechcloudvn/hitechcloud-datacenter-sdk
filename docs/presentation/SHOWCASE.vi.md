@@ -14,7 +14,6 @@ Tải về: [PowerPoint](hitechcloud-datacenter-sdk-vi.pptx) · [PDF](hitechclou
 | --- | --- |
 | Máy treo lúc nửa đêm phải gọi điện hoặc gửi ticket | Tắt nguồn, bật nguồn, khởi động lại chỉ là một lời gọi hàm |
 | Danh sách IP và VLAN được chép tay vào bảng tính | Hệ thống kiểm kê của bạn đọc thẳng từ API |
-| Mỗi ngôn ngữ trong công ty lại phải viết một client riêng | Một manifest sinh ra 11 client cùng nhóm hàm, cùng cách hoạt động |
 | Mỗi script xử lý hết giờ và giới hạn tần suất một kiểu | Hết giờ sau 30 giây, thử lại tối đa 3 lần, lỗi có kiểu ở mọi ngôn ngữ |
 
 ## API cho phép làm gì với phần cứng
